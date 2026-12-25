@@ -1379,19 +1379,6 @@
       "documentation"
     ]
   },
-  "panorama.amazonaws.com": {
-    "originalNames": [
-      "AWS Panorama"
-    ],
-    "reference_url": "https://docs.aws.amazon.com/panorama/latest/dev/using-service-linked-roles.html",
-    "reference_urls": [
-      "https://docs.aws.amazon.com/panorama/latest/dev/using-service-linked-roles.html"
-    ],
-    "servicePrincipal": "panorama.amazonaws.com",
-    "sources": [
-      "documentation"
-    ]
-  },
   "pcs.amazonaws.com": {
     "originalNames": [
       "AWS\n                Parallel Computing Service"
