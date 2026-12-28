@@ -22,6 +22,7 @@ SOURCES_FILE = Path(__file__).with_name("principal-sources.json")
 RETIRED_GUIDES = {
     "https://docs.aws.amazon.com/inspector/latest/userguide/inspector_slr.html",
     "https://docs.aws.amazon.com/lex/latest/dg/using-service-linked-roles.html",
+    "https://docs.aws.amazon.com/panorama/latest/dev/using-service-linked-roles.html",
     "https://docs.aws.amazon.com/robomaker/latest/dg/using-service-linked-roles.html",
 }
 LIGHTSAIL_GUIDE = "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-using-service-linked-roles.html"

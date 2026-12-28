@@ -86,6 +86,23 @@ class UpdaterTests(unittest.TestCase):
             )
             self.run_cli(output, "--check")
 
+    def test_retired_panorama_guide_is_not_fetched_from_the_previous_catalog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "snippets/principals.json"
+            self.run_cli(output)
+            records = json.loads(output.read_text())
+            guide = "https://docs.aws.amazon.com/panorama/latest/dev/using-service-linked-roles.html"
+            records["panorama.amazonaws.com"] = {
+                "servicePrincipal": "panorama.amazonaws.com",
+                "reference_url": guide,
+                "reference_urls": [guide],
+                "originalNames": ["AWS Panorama"],
+                "sources": ["documentation"],
+            }
+            output.write_text(json.dumps(records))
+            self.run_cli(output, "--allow-removals", failing_url=guide)
+            self.assertNotIn("panorama.amazonaws.com", json.loads(output.read_text()))
+
     def test_ignores_endpoints_unrelated_service_keys_and_placeholders(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "snippets/principals.json"
