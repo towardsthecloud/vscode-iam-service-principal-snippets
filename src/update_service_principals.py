@@ -17,12 +17,12 @@ from urllib3.util.retry import Retry
 BASE_URL = "https://docs.aws.amazon.com/IAM/latest/UserGuide/"
 SERVICES_PAGE = "reference_aws-services-that-work-with-iam.html"
 SOURCES_FILE = Path(__file__).with_name("principal-sources.json")
-# The IAM index still links these retired guides (Lex V1 and RoboMaker in 2025,
-# Inspector Classic in 2026). Their services no longer accept new policies.
+# Do not fetch retired guides from the IAM index or previous catalog.
 RETIRED_GUIDES = {
     "https://docs.aws.amazon.com/inspector/latest/userguide/inspector_slr.html",
     "https://docs.aws.amazon.com/lex/latest/dg/using-service-linked-roles.html",
     "https://docs.aws.amazon.com/panorama/latest/dev/using-service-linked-roles.html",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/least-privilege-cloudformation/service-roles-for-cloudformation.html",
     "https://docs.aws.amazon.com/robomaker/latest/dg/using-service-linked-roles.html",
 }
 LIGHTSAIL_GUIDE = "https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-using-service-linked-roles.html"

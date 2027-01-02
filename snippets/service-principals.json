@@ -159,9 +159,9 @@
     "originalNames": [
       "AWS trust policy"
     ],
-    "reference_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/least-privilege-cloudformation/service-roles-for-cloudformation.html",
+    "reference_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html",
     "reference_urls": [
-      "https://docs.aws.amazon.com/prescriptive-guidance/latest/least-privilege-cloudformation/service-roles-for-cloudformation.html"
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html"
     ],
     "servicePrincipal": "cloudformation.amazonaws.com",
     "sources": [
