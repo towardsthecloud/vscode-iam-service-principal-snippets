@@ -1,4 +1,7 @@
 {
+  "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html": [
+    "cloudformation.amazonaws.com"
+  ],
   "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html": [
     "ecs-tasks.amazonaws.com"
   ],
@@ -52,9 +55,6 @@
   ],
   "https://docs.aws.amazon.com/license-manager/latest/userguide/user-based-subscription-role.html": [
     "license-manager-user-subscriptions.amazonaws.com"
-  ],
-  "https://docs.aws.amazon.com/prescriptive-guidance/latest/least-privilege-cloudformation/service-roles-for-cloudformation.html": [
-    "cloudformation.amazonaws.com"
   ],
   "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-feature-processor-iam-permissions.html": [
     "glue.amazonaws.com",

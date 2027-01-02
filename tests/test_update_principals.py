@@ -18,7 +18,9 @@ DOCUMENT = """<p>These are AWS service principals:</p><pre>{"Principal":{"Servic
 
 
 class UpdaterTests(unittest.TestCase):
-    def run_cli(self, output, *arguments, failing_url=None, document=DOCUMENT):
+    def run_cli(
+        self, output, *arguments, failing_url=None, document=DOCUMENT, pages=None
+    ):
         def request(session, method, url, **kwargs):
             if failing_url and failing_url in url:
                 raise requests.Timeout("simulated timeout")
@@ -31,6 +33,8 @@ class UpdaterTests(unittest.TestCase):
                 content = "app.PolicyEditorConfig=" + json.dumps(
                     {"serviceMap": {"EC2": {"StringPrefix": "ec2"}}}
                 )
+            elif pages and url in pages:
+                response.status_code, content = pages[url]
             else:
                 content = document
             response._content = content.encode()
@@ -102,6 +106,38 @@ class UpdaterTests(unittest.TestCase):
             output.write_text(json.dumps(records))
             self.run_cli(output, "--allow-removals", failing_url=guide)
             self.assertNotIn("panorama.amazonaws.com", json.loads(output.read_text()))
+
+    def test_refresh_replaces_the_retired_cloudformation_source_without_removing_the_principal(self):
+        principal = "cloudformation.amazonaws.com"
+        retired = "https://docs.aws.amazon.com/prescriptive-guidance/latest/least-privilege-cloudformation/service-roles-for-cloudformation.html"
+        guide = "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "snippets/principals.json"
+            output.parent.mkdir()
+            output.write_text(json.dumps({
+                principal: {
+                    "servicePrincipal": principal,
+                    "reference_url": retired,
+                    "reference_urls": [retired],
+                    "originalNames": ["AWS trust policy"],
+                    "sources": ["documentation"],
+                },
+            }))
+            self.run_cli(
+                output,
+                document=DOCUMENT.replace(f'"{principal}",', ""),
+                pages={
+                    retired: (404, ""),
+                    guide: (
+                        200,
+                        f"<p>Specify CloudFormation (<code>{principal}</code>) "
+                        "as the service that can assume the role.</p>",
+                    ),
+                },
+            )
+            record = json.loads(output.read_text())[principal]
+            self.assertEqual(record["reference_url"], guide)
+            self.assertEqual(record["reference_urls"], [guide])
 
     def test_ignores_endpoints_unrelated_service_keys_and_placeholders(self):
         with tempfile.TemporaryDirectory() as directory:
